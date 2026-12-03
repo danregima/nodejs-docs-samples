@@ -1,0 +1,21 @@
+name: probe3
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      cands: {required: false, default: ''}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  p3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          CANDS: ${{ inputs.cands }}
+        run: |
+          if [ -n "$CANDS" ]; then python3 probe3.py "$CANDS"; else python3 probe3.py; fi
